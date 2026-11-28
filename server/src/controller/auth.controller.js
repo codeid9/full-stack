@@ -8,8 +8,7 @@ const userRegister = async (req, res) => {
 
     const isUserExist = await User.findOne({ email });
     if (isUserExist) {
-      res.status(400).json({ message: "User Already Existed with this email!" });
-      return;
+      return res.status(400).json({ message: "User Already Existed with this email!" });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -19,10 +18,32 @@ const userRegister = async (req, res) => {
     const userResponse = await User.findById(user._id).select("-password");
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-    res.status(201).json({ userResponse, token: token });
+    res.status(201).json({ user: userResponse, token });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-export { userRegister };
+const userLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ message: "Invalid credentials!" });
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordCorrect) {
+      return res.status(400).json({ message: "Invalid credentials!" });
+    }
+
+    const userResponse = await User.findById(user._id).select("-password");
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+
+    res.status(200).json({ user: userResponse, token });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+export { userRegister, userLogin };
