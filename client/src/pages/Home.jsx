@@ -1,15 +1,7 @@
-import { useNavigate } from "react-router-dom";
-
 function Home() {
-  const navigate = useNavigate();
   return (
-    <div className="thin-scrollbar bg-slate-600 text-white h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth p-4">
-      <button className="btn-gray" onClick={() => navigate("/login")}>
-        Login
-      </button>
-      <button className="btn-gray ml-4" onClick={() => navigate("register")}>
-        Register
-      </button>
+    <div className="thin-scrollbar min-h-[calc(100vh-4rem)] snap-y snap-mandatory scroll-smooth p-4">
+      <h1 className="text-4xl">Home Page</h1>
     </div>
   );
 }

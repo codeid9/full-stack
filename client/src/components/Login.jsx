@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
 
@@ -14,7 +16,7 @@ function Login() {
     try {
       e.preventDefault();
       if (!formData.password || !formData.email) return;
-      const reponse = await fetch("http://localhost:8080/api/auth/login", {
+      const response = await fetch("http://localhost:8080/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -22,18 +24,17 @@ function Login() {
         body: JSON.stringify(formData),
       });
 
-      const data = await reponse.json();
-      if (!data.token || !data.user) {
-        alert(data.message);
-        return;
+      if (response.ok) {
+        const data = await response.json();
+        login(data.user, data.token);
+
+        navigate("/dashboard");
       }
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
     } catch (error) {
       console.log(error.message);
     }
   }
+
   return (
     <div>
       <section className="bg-gray-700 text-center">
