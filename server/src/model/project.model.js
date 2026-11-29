@@ -13,5 +13,7 @@ const projectSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+projectSchema.index({ name: 1, owner: 1 }, { unique: true });
+
 const Project = mongoose.model("Project", projectSchema);
 export default Project;

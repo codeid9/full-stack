@@ -1,10 +1,19 @@
 import express from "express";
 import protect from "../middleware/auth.middleware.js";
-import { createProject, getProject } from "../controller/project.controller.js";
+import {
+  createProject,
+  deleteProjectById,
+  getProjects,
+  getProjectById,
+  updateProjectById,
+} from "../controller/project.controller.js";
 
-const ProjectRouter = express.Router();
+const projectRouter = express.Router();
 
-ProjectRouter.post("/", protect, createProject);
-ProjectRouter.get("/", protect, getProject);
+projectRouter.get("/", protect, getProjects);
+projectRouter.get("/:id", protect, getProjectById);
+projectRouter.post("/", protect, createProject);
+projectRouter.put("/:id", protect, updateProjectById);
+projectRouter.delete("/:id", protect, deleteProjectById);
 
-export default ProjectRouter;
+export default projectRouter;

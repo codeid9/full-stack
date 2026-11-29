@@ -1,5 +1,5 @@
 import express from "express";
-import { createUser, getUserById, getUsers } from "../controller/user.controllers.js";
+import { createUser, getUserById, getUsers } from "../controller/user.controller.js";
 
 const userRouter = express.Router();
 
