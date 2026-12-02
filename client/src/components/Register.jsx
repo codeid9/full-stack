@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../constants.js";
+import { Link } from "react-router-dom";
 
 function Register() {
   const navigate = useNavigate();
@@ -37,14 +38,14 @@ function Register() {
     }
   }
   return (
-    <div>
-      <section className="bg-gray-700 text-center">
-        <h1>Register User</h1>
-        <form className="flex flex-col w-96 gap-2 m-auto py-4 text-black" onSubmit={(e) => handleSubmit(e)}>
+    <div className="flex items-center justify-center min-h-[calc(100vh-5rem)]">
+      <section className="text-center p-4">
+        <h1 className="text-3xl font-bold">Register User</h1>
+        <form className="flex flex-col w-96 gap-3 m-auto py-4 text-black" onSubmit={(e) => handleSubmit(e)}>
           <input
             type="text"
             placeholder="Enter Name"
-            className="p-2"
+            className="form-input"
             value={formData.name}
             onChange={handleChangeInput}
             name="name"
@@ -53,7 +54,7 @@ function Register() {
           <input
             type="email"
             placeholder="Enter Email"
-            className="p-2"
+            className="form-input"
             value={formData.email}
             onChange={handleChangeInput}
             name="email"
@@ -62,13 +63,16 @@ function Register() {
           <input
             type="password"
             placeholder="Enter Password"
-            className="p-2"
+            className="form-input"
             value={formData.password}
             onChange={handleChangeInput}
             name="password"
             required
           />
-          <input type="submit" value="Register User" className="bg-blue-900 py-2 text-white cursor-pointer" />
+          <input type="submit" value="Register User" className="btn-primary" />
+          <Link className="text-violet-800 underline mt-4" to="/login">
+            Already have account?
+          </Link>
         </form>
       </section>
     </div>

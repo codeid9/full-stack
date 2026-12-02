@@ -47,6 +47,9 @@
     @apply px-4 py-1 rounded text-sm bg-gray-400 hover:bg-gray-500;
   }
   .btn-primary {
-    @apply bg-violet-500 hover:bg-violet-400 hover:shadow-lg py-2 px-4 rounded-sm text-white cursor-pointer;
+    @apply bg-violet-500 hover:bg-violet-600 hover:shadow-lg py-2 px-4 rounded-sm text-white cursor-pointer;
+  }
+  .form-input {
+    @apply p-2 border border-violet-200 rounded outline-none focus:border-violet-400 text-violet-800 focus:shadow-lg;
   }
 }
