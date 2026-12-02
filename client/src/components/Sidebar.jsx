@@ -43,7 +43,7 @@ function Sidebar() {
           <Link
             to="/"
             className={`text-xl font-bold whitespace-nowrap overflow-hidden transition-all duration-300 ${isOpen ? "p-2 opacity-100 max-w-40" : "opacity-0 max-w-0"}`}>
-            My App
+            Project Flow
           </Link>
           {/* Desktop Toggle */}
           <button
