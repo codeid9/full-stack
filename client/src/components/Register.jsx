@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../constants.js";
 
 function Register() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ function Register() {
     try {
       e.preventDefault();
       if (!formData.name || !formData.password || !formData.email) return;
-      const reponse = await fetch("http://localhost:8080/api/auth/register", {
+      const reponse = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

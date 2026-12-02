@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { FaHome, FaUser, FaCog, FaSignOutAlt, FaBars, FaTimes, FaChartLine } from "react-icons/fa";
+import { FaHome, FaUser, FaCog, FaSignOutAlt, FaBars, FaTimes, FaChartLine, FaFolderOpen } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 function Sidebar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const { logout } = useAuth();
   const navlinks = [
     {
@@ -17,14 +17,19 @@ function Sidebar() {
       path: "/dashboard",
     },
     {
+      label: "Projects",
+      icon: <FaFolderOpen size={20} />,
+      path: "/dashboard/projects",
+    },
+    {
       label: "Profile",
       icon: <FaUser size={20} />,
-      path: "/profile",
+      path: "/dashboard/profile",
     },
     {
       label: "Settings",
       icon: <FaCog size={20} />,
-      path: "/settings",
+      path: "/dashboard/settings",
     },
   ];
   return (

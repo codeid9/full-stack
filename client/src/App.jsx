@@ -9,6 +9,9 @@ import DashboardLayout from "./layout/DashboardLayout";
 import MainLayout from "./layout/MainLayout";
 import DashProfile from "./pages/dashboard/DashProfile";
 import DashSettings from "./pages/dashboard/DashSettings";
+import ProjectDetails from "./pages/dashboard/ProjectDetails";
+import Project from "./pages/dashboard/Project";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -21,12 +24,15 @@ function App() {
         </Route>
         {/* protected Routes */}
         <Route element={<ProtectedRoute />}>
-          <Route element={<DashboardLayout />}>
-            <Route element={<Dashboard />} path="/dashboard" />
-            <Route element={<DashProfile />} path="/profile" />
-            <Route element={<DashSettings />} path="/settings" />
+          <Route element={<DashboardLayout />} path="/dashboard">
+            <Route index element={<Dashboard />} />
+            <Route element={<Project />} path="projects" />
+            <Route element={<ProjectDetails />} path="projects/:projectId" />
+            <Route element={<DashProfile />} path="profile" />
+            <Route element={<DashSettings />} path="settings" />
           </Route>
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

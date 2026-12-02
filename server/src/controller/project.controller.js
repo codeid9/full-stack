@@ -14,7 +14,7 @@ const createProject = async (req, res) => {
       owner: req.user.userId,
     });
 
-    res.status(201).json(project);
+    res.status(201).json({ project, message: "Project created successfully." });
   } catch (error) {
     if (error.name === "ValidationError") {
       return res.status(400).json({ message: error.message });
@@ -76,7 +76,7 @@ const deleteProjectById = async (req, res) => {
 
     const project = await Project.findByIdAndDelete({ _id: id, owner: req.user.userId });
 
-    res.status(200).json({ message: "Project deleted successfully!" });
+    res.status(200).json({ message: "Project deleted successfully!", project });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

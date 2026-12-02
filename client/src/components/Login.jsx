@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../constants.js";
 
 function Login() {
   const { login } = useAuth();
@@ -16,7 +17,7 @@ function Login() {
     try {
       e.preventDefault();
       if (!formData.password || !formData.email) return;
-      const response = await fetch("http://localhost:8080/api/auth/login", {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
