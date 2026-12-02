@@ -11,7 +11,9 @@ function Navbar() {
     <nav className="sticky top-0 h-16 z-50 flex border-b bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex w-full items-center justify-between px-4">
         {/* Logo */}
-        <h1 className="text-xl font-bold">Project Flow</h1>
+        <h1 className="text-xl font-bold">
+          <Link to="/">Project Flow</Link>
+        </h1>
 
         {/* Desktop Menu */}
         <div className="hidden items-center gap-6 md:flex">
