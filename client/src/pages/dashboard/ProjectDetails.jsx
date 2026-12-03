@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { API_URL } from "../../constants.js";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { FaEdit, FaPencilAlt } from "react-icons/fa";
 
 function ProjectDetails() {
   const { projectId } = useParams();
@@ -43,35 +44,17 @@ function ProjectDetails() {
   };
 
   return (
-    <div>
-      <div className="flex items-center">
-        <Link to="/dashboard/projects" className="bg-black text-white py-2 px-4">
-          Go Back
-        </Link>
-        <h1 className="font-bold p-4 text-xl">Project Details page</h1>
+    <div className="p-4">
+      <div className="flex items-center justify-end">
+        <div className="flex items-center px-4">
+          <p className="font-bold p-4 text-xl capitalize">{project?.name}</p>
+          <span className="text-violet-700 hover:bg-slate-100 border border-transparent hover:border-slate-300 cursor-pointer p-2 rounded">
+            <FaPencilAlt />
+          </span>
+        </div>
       </div>
-      <div className="border border-slate-600 p-2">
-        <p>
-          {" "}
-          <strong>_id:</strong> {project?._id}
-        </p>
-        <p>
-          {" "}
-          <strong>Name:</strong> {project?.name}
-        </p>
-        <p>
-          {" "}
-          <strong>Description:</strong> {project?.description}
-        </p>
-        <p>
-          {" "}
-          <strong>Owner:</strong> {project?.owner}
-        </p>
-        <p>
-          {" "}
-          <strong>CreatedAt:</strong> {project?.createdAt}
-        </p>
-      </div>
+
+      {project?.description && <p className="text-center">{project.description}</p>}
 
       <h1 className="font-bold p-4 text-xl">Project Tasks</h1>
       <div className="border border-slate-600 p-2 flex flex-col gap-2">

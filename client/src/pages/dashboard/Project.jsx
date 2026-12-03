@@ -45,9 +45,9 @@ function Project() {
       </div>
       <div className="p-4">
         <div className="w-full border border-slate-300 p-2 rounded mt-4">search filter box</div>
-        <div>
+        <div className="p-4">
           {/* project cards render */}
-          <div className="grid gap-2 flex-wrap w-full border border-slate-300  h-full mt-2 p-4">
+          <div className="w-fit mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {projectList && projectList.length > 0 ? (
               projectList.map((data, index) => <ProjectCard key={index} data={data} />)
             ) : (

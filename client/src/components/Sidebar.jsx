@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
-  const [isMobileMenu, setIsMobileMenu] = useState(window.innerWidth < 640);
+  const [isMobileMenu, setIsMobileMenu] = useState(window.innerWidth < 768);
 
   const { logout } = useAuth();
 
@@ -40,7 +40,7 @@ function Sidebar() {
   // Detect mobile/desktop
   useEffect(() => {
     const handleResize = () => {
-      setIsMobileMenu(window.innerWidth < 640);
+      setIsMobileMenu(window.innerWidth < 768);
       if (isMobileMenu) setIsOpen(false);
     };
 
@@ -56,7 +56,7 @@ function Sidebar() {
   return (
     <aside
       className={`
-        fixed sm:relative
+        fixed md:relative
         h-screen
         flex flex-col
         border-r
