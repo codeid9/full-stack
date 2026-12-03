@@ -8,7 +8,7 @@ function ProjectCard({ data }) {
   }, [cardData]);
 
   return (
-    <div className="p-2 border max-w-80">
+    <div className="p-4 border hover:border-violet-400 transition-all duration-200 max-w-80 hover:shadow-lg">
       <h1 className="text-xl font-semibold">{cardData.name}</h1>
       <p className="text-slate-700">{cardData.description || "NO description available."}</p>
       <Link to={`/dashboard/projects/${data._id}`}>
