@@ -5,7 +5,6 @@ function ProjectCard({ data }) {
   const [cardData, setCardData] = useState({});
   useEffect(() => {
     setCardData(data);
-    console.log(cardData);
   }, [cardData]);
 
   return (

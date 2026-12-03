@@ -8,6 +8,11 @@ const createProject = async (req, res) => {
       return res.status(400).json({ message: "Project name is required!" });
     }
 
+    const existingProject = await Project.findOne({ name: name.trim(), owner: req.user.userId });
+    if (existingProject) {
+      return res.status(409).json({ message: "You already have a project with this name." });
+    }
+
     const project = await Project.create({
       name: name.trim(),
       description: description?.trim() || "",

@@ -44,10 +44,10 @@ function Login() {
   }, [token]);
 
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-5rem)]">
-      <section className="text-center p-4">
+    <div className="flex items-center justify-center min-h-[calc(100vh-4rem)]">
+      <section className="text-center p-4  w-full sm:w-[480px]">
         <h1 className="text-3xl font-bold">Login User</h1>
-        <form className="flex flex-col w-96 gap-2 m-auto py-4 text-black" onSubmit={(e) => handleSubmit(e)}>
+        <form className="flex flex-col gap-2 m-auto py-4 text-black" onSubmit={(e) => handleSubmit(e)}>
           <input
             type="email"
             placeholder="Enter Email"

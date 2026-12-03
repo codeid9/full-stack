@@ -3,7 +3,7 @@ import { FaHome, FaUser, FaCog, FaSignOutAlt, FaBars, FaTimes, FaChartLine, FaFo
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 function Sidebar() {
-  const [isOpen, setIsOpen] = useState(window.innerWidth > 768);
+  const [isOpen, setIsOpen] = useState(window.innerWidth > 1024);
   const { logout } = useAuth();
   const navlinks = [
     {

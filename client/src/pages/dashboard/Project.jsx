@@ -9,6 +9,7 @@ function Project() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projectList, setProjectList] = useState([]);
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     fetchMyProjects();
   }, [token]);
@@ -20,6 +21,7 @@ function Project() {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
+      if (!res.ok) throw new Error(data.message);
       setProjectList(data);
       setLoading(false);
     } catch (error) {
@@ -44,7 +46,7 @@ function Project() {
           Create Project
         </button>
         {/* project modal */}
-        {isModalOpen && <ProjectModal onClose={() => setIsModalOpen(false)} />}
+        {isModalOpen && <ProjectModal onProjectCreate={fetchMyProjects} onClose={() => setIsModalOpen(false)} />}
       </div>
       <div className="w-full border border-slate-300 p-2 rounded">search filter box</div>
       <div>
