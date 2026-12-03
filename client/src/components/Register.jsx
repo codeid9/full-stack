@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_URL } from "../constants.js";
 import { Link } from "react-router-dom";
-
+import { useAuth } from "../context/AuthContext.jsx";
 function Register() {
+  const { token } = useAuth();
+
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
 
@@ -16,27 +18,31 @@ function Register() {
     try {
       e.preventDefault();
       if (!formData.name || !formData.password || !formData.email) return;
-      const reponse = await fetch(`${API_URL}/auth/register`, {
+      const res = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
+      const data = await res.json();
 
-      const data = await reponse.json();
-      if (!data.token || !data.user) {
-        alert(data.message);
-        return;
+      if (!res.ok) {
+        throw new Error(data.message);
       }
-
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
+      alert(data.message);
+      navigate("/login");
     } catch (error) {
-      console.log(error.message);
+      alert(error.message);
     }
   }
+
+  useEffect(() => {
+    if (token) {
+      navigate("/");
+    }
+  }, [token]);
+
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-5rem)]">
       <section className="text-center p-4">

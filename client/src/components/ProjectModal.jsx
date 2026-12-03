@@ -24,7 +24,6 @@ function ProjectModal({ onClose }) {
         body: JSON.stringify(projectData),
       });
       const data = await res.json();
-      console.log(data);
       alert(data.message);
     } catch (error) {
       console.log(error);
@@ -38,12 +37,14 @@ function ProjectModal({ onClose }) {
       </button>
       <input
         type="text"
+        className="form-input"
         placeholder="Enter project name"
         onChange={(e) => setProjectData((prev) => ({ ...prev, name: e.target.value }))}
         value={projectData.name}
       />
       <input
         type="text"
+        className="form-input"
         placeholder="Enter project description"
         onChange={(e) => setProjectData((prev) => ({ ...prev, description: e.target.value }))}
         value={projectData.description}

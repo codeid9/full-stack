@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { API_URL } from "../constants.js";
 import { Link } from "react-router-dom";
 
 function Login() {
-  const { login } = useAuth();
+  const { login, token } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: "", password: "" });
 
@@ -25,17 +25,23 @@ function Login() {
         },
         body: JSON.stringify(formData),
       });
+      const data = await response.json();
 
-      if (response.ok) {
-        const data = await response.json();
-        login(data.user, data.token);
-
-        navigate("/dashboard");
+      if (!response.ok) {
+        throw new Error(data.message);
       }
+
+      login(data.user, data.token);
+      navigate("/dashboard");
     } catch (error) {
-      console.log(error.message);
+      alert(error.message);
     }
   }
+  useEffect(() => {
+    if (token) {
+      navigate("/");
+    }
+  }, [token]);
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-5rem)]">

@@ -18,7 +18,7 @@ const userRegister = async (req, res) => {
     const userResponse = await User.findById(user._id).select("-password");
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-    res.status(201).json({ user: userResponse, token });
+    res.status(201).json({ user: userResponse, token, message: "Account created succefully" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

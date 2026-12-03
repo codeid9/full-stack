@@ -3,7 +3,7 @@ import { FaHome, FaUser, FaCog, FaSignOutAlt, FaBars, FaTimes, FaChartLine, FaFo
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(window.innerWidth > 768);
   const { logout } = useAuth();
   const navlinks = [
     {
@@ -43,7 +43,7 @@ function Sidebar() {
           <Link
             to="/"
             className={`text-xl font-bold whitespace-nowrap overflow-hidden transition-all duration-300 ${isOpen ? "p-2 opacity-100 max-w-40" : "opacity-0 max-w-0"}`}>
-            Project Flow
+            Project <span className="text-violet-600">Flow</span>{" "}
           </Link>
           {/* Desktop Toggle */}
           <button

@@ -8,10 +8,12 @@ function Project() {
   const { token } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projectList, setProjectList] = useState([]);
-  // fetch all projects
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     fetchMyProjects();
   }, [token]);
+
+  // fetch all projects
   const fetchMyProjects = async () => {
     try {
       const res = await fetch(`${API_URL}/project/`, {
@@ -19,16 +21,22 @@ function Project() {
       });
       const data = await res.json();
       setProjectList(data);
+      setLoading(false);
     } catch (error) {
       console.log(error);
     }
   };
-
+  if (loading)
+    return (
+      <div className="flex items-center justify-center min-h-full">
+        <p className="text-violet-600 font-bold text-3xl">Loading...</p>
+      </div>
+    );
   return (
     <div>
       <div className="flex items-center px-2 py-4 justify-between">
         <h1 className="text-xl font-bold">My Project </h1>
-        <p>Projects count</p>
+        <p>Projects:{projectList.length}</p>
       </div>
       <div className="flex justify-between items-center p-2">
         <p>Manage all projects in one place</p>

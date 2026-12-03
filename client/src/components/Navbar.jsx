@@ -12,17 +12,23 @@ function Navbar() {
       <div className="mx-auto flex w-full items-center justify-between px-4">
         {/* Logo */}
         <h1 className="text-xl font-bold">
-          <Link to="/">Project Flow</Link>
+          <Link to="/">
+            Project <span className="text-violet-600">Flow</span>{" "}
+          </Link>
         </h1>
 
         {/* Desktop Menu */}
         <div className="hidden items-center gap-6 md:flex">
-          <Link href="/">Home</Link>
+          <Link to="/">Home</Link>
 
-          {token && <Link to="/dashboard">Dashboard</Link>}
+          {token && (
+            <Link to="/dashboard" className="btn-primary">
+              Dashboard
+            </Link>
+          )}
 
           {!token && (
-            <Link to="/login" className="rounded bg-black px-4 py-2 text-white">
+            <Link to="/login" className="btn-primary">
               Login
             </Link>
           )}
@@ -50,10 +56,7 @@ function Navbar() {
               )}
 
               {!token && (
-                <Link
-                  to="/login"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded bg-black px-4 py-2 text-center text-white">
+                <Link to="/login" onClick={() => setMenuOpen(false)}>
                   Login
                 </Link>
               )}
