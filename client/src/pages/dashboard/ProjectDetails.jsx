@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { API_URL } from "../../constants.js";
 import { useAuth } from "../../context/AuthContext.jsx";
-import { FaEdit, FaPencilAlt } from "react-icons/fa";
+import { FaPencilAlt } from "react-icons/fa";
+import ProjectModal from "../../components/ProjectModal.jsx";
 
 function ProjectDetails() {
   const { projectId } = useParams();
   const { token } = useAuth();
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     fetchProject();
@@ -48,9 +50,21 @@ function ProjectDetails() {
       <div className="flex items-center justify-end">
         <div className="flex items-center px-4">
           <p className="font-bold p-4 text-xl capitalize">{project?.name}</p>
-          <span className="text-violet-700 hover:bg-slate-100 border border-transparent hover:border-slate-300 cursor-pointer p-2 rounded">
+          <span
+            className="text-violet-700 hover:bg-slate-100 border border-transparent hover:border-slate-300 cursor-pointer p-2 rounded"
+            onClick={() => {
+              setIsModalOpen(true);
+            }}>
             <FaPencilAlt />
           </span>
+          {isModalOpen && (
+            <ProjectModal
+              onProjectUpdate={(project) => setProject(project)}
+              onClose={() => setIsModalOpen(false)}
+              isEdit={true}
+              project={project}
+            />
+          )}
         </div>
       </div>
 

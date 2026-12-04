@@ -41,7 +41,13 @@ function Project() {
           Create Project
         </button>
         {/* project modal */}
-        {isModalOpen && <ProjectModal onProjectCreate={fetchMyProjects} onClose={() => setIsModalOpen(false)} />}
+        {isModalOpen && (
+          <ProjectModal
+            onProjectCreate={(project) => setProjectList((prev) => [...prev, project])}
+            onClose={() => setIsModalOpen(false)}
+            isEdit={false}
+          />
+        )}
       </div>
       <div className="p-4">
         <div className="w-full border border-slate-300 p-2 rounded mt-4">search filter box</div>
@@ -49,7 +55,15 @@ function Project() {
           {/* project cards render */}
           <div className="w-fit mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {projectList && projectList.length > 0 ? (
-              projectList.map((data, index) => <ProjectCard key={index} data={data} />)
+              projectList.map((data) => (
+                <ProjectCard
+                  key={data._id}
+                  data={data}
+                  onDelete={(id) => {
+                    setProjectList((prev) => prev.filter((p) => p._id !== id));
+                  }}
+                />
+              ))
             ) : (
               <p className="text-center w-full">Projects not created yet!</p>
             )}
